@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ujian Cyberpunk - by Alif</title>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:"Poppins", sans-serif;
+        user-select:none;
+    }
+
+    body{
+        background:#000000;
+        color:#00ffe1;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:100vh;
+        overflow:hidden;
+    }
+
+    .hidden{ display:none; }
+
+    .container{
+        text-align:center;
+        animation: fadeIn 1.5s ease-in-out;
+        padding:20px;
+        border:2px solid #4b00ff;
+        border-radius:18px;
+        box-shadow:0 0 25px #5700ff;
+        width:90%;
+        max-width:500px;
+        background:rgba(20,0,32,0.6);
+        backdrop-filter: blur(5px);
+        max-height: 90vh; /* Tetap ada untuk scrolling jika banyak pertanyaan */
+        overflow-y: auto;
+    }
+
+    input[type="text"]{ /* Specific for text input */
+        padding:12px;
+        width:80%;
+        border:none;
+        border-radius:10px;
+        background:#13002d;
+        color:#00ffe1;
+        font-size:18px;
+        text-align:center;
+        outline:none;
+        box-shadow:0 0 10px #4b00ff;
+        margin-top:20px;
+        animation: glow 2s infinite alternate;
+    }
+
+    /* Styles for textarea are no longer needed */
+    /* textarea {
+        padding:12px;
+        width:100%;
+        border:none;
+        border-radius:10px;
+        background:#13002d;
+        color:#00ffe1;
+        font-size:16px;
+        text-align:left;
+        outline:none;
+        box-shadow:0 0 10px #4b00ff;
+        margin-top:10px;
+        margin-bottom: 15px;
+        animation: glow 2s infinite alternate;
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    textarea::placeholder {
+        color: rgba(0, 255, 225, 0.7);
+    } */
+
+    button{
+        margin-top:20px;
+        padding:12px 22px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        background:#4b00ff;
+        color:#00ffe1;
+        transition:0.3s;
+        box-shadow:0 0 12px #4b00ff;
+        animation: zoom 2s infinite alternate;
+    }
+    button:hover{
+        transform:scale(1.15);
+        background:#6a00ff;
+        box-shadow:0 0 25px #8d00ff;
+    }
+
+    h1, h2, h3, p, label{
+        animation: neonText 2s infinite alternate;
+    }
+
+    @keyframes glow{
+        from{box-shadow:0 0 10px #4b00ff;}
+        to{box-shadow:0 0 20px #8d00ff;}
+    }
+
+    @keyframes neonText{
+        from{ text-shadow:0 0 10px #4b00ff;}
+        to{ text-shadow:0 0 25px #9a00ff;}
+    }
+
+    @keyframes zoom{
+        from{transform:scale(1);}
+        to{transform:scale(1.08);}
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    /* Re-adding styles for .option and radio buttons */
+    .option{
+        margin:8px 0;
+        cursor:pointer;
+        font-size:17px;
+        display:flex;
+        align-items:center;
+        gap:0px; /* Mepet */
+        padding-left: 0px; /* Rata kiri penuh */
+        justify-content: flex-start;
+    }
+
+    .option label {
+        cursor: pointer;
+        animation: none;
+        text-shadow: none;
+        margin-left: 5px; /* Sedikit jarak antara radio dan teks opsi */
+    }
+
+    input[type="radio"]{
+        accent-color:#8d00ff;
+        transform:scale(1.4);
+        margin-top: 0;
+        box-shadow: none;
+        animation: none;
+        flex-shrink: 0;
+    }
+
+    .question-block {
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .question-block > label {
+        display: block;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+    <h1>Selamat Datang 👋</h1>
+    <p>Masukkan nama panggilan kamu untuk memulai.</p>
+    <input type="text" id="username" placeholder="Nama panggilan...">
+    <button onclick="goToStart()">Masuk</button>
+</div>
+
+<!-- START PAGE -->
+<div class="container hidden" id="startPage">
+    <h2 id="greet"></h2>
+    <p>Tekan tombol di bawah untuk memulai ujian.</p>
+    <button onclick="startExam()">Mulai</button>
+</div>
+
+<!-- EXAM PAGE -->
+<div class="container hidden" id="examPage">
+    <h2>Ujian Kehidupan 💭</h2>
+
+<form id="examForm">
+
+<div class="question-block">
+    <label>1. Apa hal yang membuat kamu tetap bertahan hingga hari ini?</label>
+    <div class="option"><input type="radio" name="q1" id="q1_opt1" value="a" required><label for="q1_opt1"> A. Keluarga</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1_opt2" value="b"><label for="q1_opt2"> B. Mimpi dan tujuan hidup</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1_opt3" value="c"><label for="q1_opt3"> C. Harapan akan masa depan yang lebih baik</label></div>
+</div>
+
+<div class="question-block">
+    <label>2. Ketika dunia terasa berat, kamu lebih memilih?</label>
+    <div class="option"><input type="radio" name="q2" id="q2_opt1" value="a" required><label for="q2_opt1"> A. Menangis diam-diam</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2_opt2" value="b"><label for="q2_opt2"> B. Berpura-pura kuat di depan orang lain</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2_opt3" value="c"><label for="q2_opt3"> C. Mencari dukungan dari teman atau keluarga</label></div>
+</div>
+
+<div class="question-block">
+    <label>3. Apa arti kebahagiaan menurutmu?</label>
+    <div class="option"><input type="radio" name="q3" id="q3_opt1" value="a" required><label for="q3_opt1"> A. Ketika hati tenang dan damai</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3_opt2" value="b"><label for="q3_opt2"> B. Ketika semua cita-cita tercapai</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3_opt3" value="c"><label for="q3_opt3"> C. Ketika dikelilingi oleh orang-orang yang dicintai</label></div>
+</div>
+
+<div class="question-block">
+    <label>4. Siapa orang yang paling kamu rindukan saat ini?</label>
+    <div class="option"><input type="radio" name="q4" id="q4_opt1" value="a" required><label for="q4_opt1"> A. Seseorang yang sudah tiada</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4_opt2" value="b"><label for="q4_opt2"> B. Seseorang yang belum pernah kutemui</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4_opt3" value="c"><label for="q4_opt3"> C. Seseorang yang masih ada tapi menjauh</label></div>
+</div>
+
+<div class="question-block">
+    <label>5. Apa yang paling kamu takutkan?</label>
+    <div class="option"><input type="radio" name="q5" id="q5_opt1" value="a" required><label for="q5_opt1"> A. Kegagalan dalam hidup</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5_opt2" value="b"><label for="q5_opt2"> B. Kehilangan orang yang dicintai</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5_opt3" value="c"><label for="q5_opt3"> C. Tidak dianggap atau dilupakan</label></div>
+</div>
+
+<div class="question-block">
+    <label>6. Hidup menurutmu adalah...</label>
+    <div class="option"><input type="radio" name="q6" id="q6_opt1" value="a" required><label for="q6_opt1"> A. Sebuah perjalanan panjang</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6_opt2" value="b"><label for="q6_opt2"> B. Sebuah pertarungan yang harus dimenangkan</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6_opt3" value="c"><label for="q6_opt3"> C. Sebuah misteri yang harus dipecahkan</label></div>
+</div>
+
+<div class="question-block">
+    <label>7. Jika kamu bisa menyampaikan sesuatu untuk dirimu di masa depan, itu adalah...</label>
+    <div class="option"><input type="radio" name="q7" id="q7_opt1" value="a" required><label for="q7_opt1"> A. "Semoga kamu bahagia."</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7_opt2" value="b"><label for="q7_opt2"> B. "Jangan pernah menyerah."</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7_opt3" value="c"><label for="q7_opt3"> C. "Terima kasih sudah bertahan sejauh ini."</label></div>
+</div>
+
+<button type="button" onclick="submitExam()">Kirim Jawaban</button>
+</form>
+</div>
+
+<!-- RESULT PAGE -->
+<div class="container hidden" id="resultPage">
+    <h2>Terima Kasih 🙏</h2>
+    <p id="finalText"></p>
+    <button onclick="window.open('https://www.canva.com/brand/join?token=6dJOUbpJDbyEv8QxQh2a7w&referrer=team-invite', '_blank')">🎁 Dapatkan Canva Premium Gratis</button>
+    <p style="margin-top:20px; font-size:14px; opacity:0.7;">Pemilik Website : Muh. Alifilah</p>
+</div>
+
+<script>
+function goToStart(){
+    const name = document.getElementById("username").value;
+    if(name.trim()==="") return alert("Nama panggilan tidak boleh kosong.");
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("startPage").classList.remove("hidden");
+    document.getElementById("greet").innerText = `Halo ${name}, siap memulai?`;
+}
+
+function startExam(){
+    document.getElementById("startPage").classList.add("hidden");
+    document.getElementById("examPage").classList.remove("hidden");
+}
+
+function submitExam(){
+    const form = document.getElementById("examForm");
+    // reportValidity() akan memeriksa semua grup radio button yang memiliki atribut 'required' pada setidaknya satu opsi
+    if(!form.reportValidity()) return;
+
+    document.getElementById("examPage").classList.add("hidden");
+    document.getElementById("resultPage").classList.remove("hidden");
+
+    document.getElementById("finalText").innerHTML =
+    `Terima kasih telah meluangkan waktu untuk mengisi ujian ini.<br>
+    Kehadiran Anda adalah bentuk apresiasi terhadap karya yang sedang dikembangkan oleh Alif. <br>
+    Sebagai tanda penghargaan, silakan klik tombol di bawah untuk mendapatkan akses Canva Premium gratis.`;
+}
+</script>
+</body>
+</html>
